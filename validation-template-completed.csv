@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Returns valid summary for 160 rows with overall churn 20.0%,"Returned {'rows': 160, 'overall_churn_pct': np.float64(20.0), 'status': 'VALID'}",PASS,"Cell 13 output: processed 160 rows, overall churn 20.0%."
+T02,Missing or empty input,Raises ValueError stating dataset is empty instead of failing silently,ValueError raised: Input dataset is empty (0 rows).,PASS,Cell 13 output: 'Input dataset is empty (0 rows).' (synthetic empty DataFrame).
+T03,Constraint violation,Raises ValueError catching negative tickets or invalid churn value,ValueError raised: Constraint violation: negative tickets found.,PASS,"Cell 13 output: 'Constraint violation: negative tickets found.' (synthetic row: tickets=-3, churn=2)."
